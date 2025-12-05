@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Stego Vault (Flask + AES-GCM)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Stego Vault</h1>
+    <p class="sub">Hide text or files inside images securely (PBKDF2 + AES-GCM)</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="embed">Embed</button>
+        <button class="tab-btn" data-tab="extract">Extract</button>
+      </div>
+
+      <div class="tab-panel active" id="embed">
+        <form id="embedForm">
+          <label>Cover image (PNG/JPG recommended)
+            <input type="file" name="image" id="embedImage" accept="image/*" required>
+          </label>
+          <div id="capacity" class="muted">Capacity: —</div>
+
+          <label>Message (optional)
+            <textarea name="message" id="message" rows="4" placeholder="Type a secret message…"></textarea>
+          </label>
+
+          <label>Attach a file instead/also (optional)
+            <input type="file" name="payload" id="payload">
+          </label>
+
+          <label>Password
+            <input type="password" name="password" id="password" required>
+          </label>
+          <div id="pwStrength" class="muted">Strength: —</div>
+
+          <button type="submit">Embed & Download PNG</button>
+          <div id="embedError" class="error"></div>
+        </form>
+      </div>
+
+      <div class="tab-panel" id="extract">
+        <form id="extractForm">
+          <label>Stego image (PNG)
+            <input type="file" name="image" id="extractImage" accept="image/*" required>
+          </label>
+
+          <label>Password
+            <input type="password" name="password" id="extractPassword" required>
+          </label>
+
+          <button type="submit">Extract</button>
+          <div id="extractError" class="error"></div>
+        </form>
+
+        <div id="extractResult" class="result hidden">
+          <h3>Extraction Result</h3>
+          <pre id="extractedText"></pre>
+          <div id="fileArea" class="hidden">
+            <p><strong>Hidden file:</strong> <span id="fileName"></span></p>
+            <a id="fileDownload" class="button" download>Download file</a>
+          </div>
+          <button id="copyBtn" class="secondary hidden">Copy text</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>&copy; <span id="yr"></span> Stego Vault • AES-GCM • PBKDF2 • Permuted LSB</small>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
